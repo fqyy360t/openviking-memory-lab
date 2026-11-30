@@ -1,0 +1,67 @@
+<svg viewBox="0 0 1360 644" width="1360" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>OpenViking 记忆实验室全景架构</title>
+<desc>应用层经 openviking-sdk 访问 OpenViking 服务端，服务端内分会话原文区、归档概览区、长期记忆区三块存储，共用一套 bge-m3 向量索引。六个场景分别作用于不同区域。</desc>
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; }
+  .mono { font-family: ui-monospace, "SF Mono", Consolas, monospace; }
+</style>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M1 1L9 5L1 9" fill="none" stroke="#8a9bab" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+
+<rect width="1360" height="644" fill="#ffffff"/>
+
+<text x="60" y="58" font-size="34" font-weight="600" fill="#14202b">OpenViking 记忆实验室</text>
+<text x="60" y="96" font-size="18" fill="#5a6b7b">六个可运行的 Agent 记忆最小例子 —— 每个脚本只回答一件事：这段记忆该由哪一层负责</text>
+
+<rect x="60" y="118" width="1240" height="86" rx="14" fill="#eef3f8" stroke="#d5e0ea" stroke-width="1"/>
+<text x="84" y="140" font-size="13" font-weight="500" fill="#5a6b7b">应用层 · 只写业务逻辑，不碰向量</text>
+
+<rect x="84" y="150" width="356" height="44" rx="8" fill="#ffffff" stroke="#c9d8e6" stroke-width="1"/>
+<text x="106" y="168" font-size="15" font-weight="500" fill="#14202b">LangChain Chain</text>
+<text x="106" y="185" font-size="12.5" fill="#5a6b7b">消息历史托管给服务端</text>
+
+<rect x="470" y="150" width="356" height="44" rx="8" fill="#ffffff" stroke="#c9d8e6" stroke-width="1"/>
+<text x="492" y="168" font-size="15" font-weight="500" fill="#14202b">LangGraph Agent</text>
+<text x="492" y="185" font-size="12.5" fill="#5a6b7b">自主决定写不写记忆</text>
+
+<rect x="856" y="150" width="420" height="44" rx="8" fill="#ffffff" stroke="#c9d8e6" stroke-width="1"/>
+<text x="878" y="168" font-size="15" font-weight="500" fill="#14202b">命令行脚本</text>
+<text x="878" y="185" font-size="12.5" fill="#5a6b7b">viking_cli.py · run_all.py</text>
+
+<rect x="60" y="218" width="1240" height="40" rx="10" fill="#dde7f1" stroke="#c9d8e6" stroke-width="1"/>
+<text x="680" y="238" text-anchor="middle" font-size="14" font-weight="500" fill="#2a3a4a">openviking-sdk —— 应用侧只有四个动作：find / write / read / commit</text>
+
+<line x1="680" y1="258" x2="680" y2="284" stroke="#8a9bab" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="694" y="274" font-size="12" fill="#8a9bab">HTTP + API Key</text>
+
+<rect x="60" y="288" width="1240" height="242" rx="16" fill="#fbfdff" stroke="#b9cadb" stroke-width="1.5"/>
+<text x="88" y="314" font-size="14" font-weight="500" fill="#14202b">OpenViking 服务端</text>
+<text x="238" y="314" font-size="13" fill="#7a8a9a">v0.5.6 · Docker 单机 · 端口 1933</text>
+
+<rect x="88" y="336" width="372" height="118" rx="10" fill="#f4f8fb" stroke="#dde7f0" stroke-width="1"/>
+<text class="mono" x="110" y="362" font-size="15" font-weight="600" fill="#14202b">sessions/&lt;sid&gt;/messages</text>
+<text x="110" y="388" font-size="13" fill="#5a6b7b">逐条 append，从不压缩</text>
+<text x="110" y="410" font-size="13" fill="#5a6b7b">12 条对话 ≈ 921 tok</text>
+<text x="110" y="436" font-size="12.5" font-weight="500" fill="#c26a1f">场景 1 · 2 的写入端</text>
+
+<rect x="492" y="336" width="372" height="118" rx="10" fill="#f4f8fb" stroke="#dde7f0" stroke-width="1"/>
+<text class="mono" x="514" y="362" font-size="15" font-weight="600" fill="#14202b">history/archive_00N</text>
+<text x="514" y="388" font-size="13" fill="#5a6b7b">overview 概览 + 原始 jsonl</text>
+<text x="514" y="410" font-size="13" fill="#5a6b7b">概览 2493 tok，原文不删</text>
+<text x="514" y="436" font-size="12.5" font-weight="500" fill="#c26a1f">场景 2 的产物</text>
+
+<rect x="896" y="336" width="372" height="118" rx="10" fill="#f4f8fb" stroke="#dde7f0" stroke-width="1"/>
+<text class="mono" x="918" y="362" font-size="15" font-weight="600" fill="#14202b">memories/</text>
+<text x="918" y="388" font-size="13" fill="#5a6b7b">soul · identity · profile</text>
+<text x="918" y="410" font-size="13" fill="#5a6b7b">preferences/user/*.md</text>
+<text x="918" y="436" font-size="12.5" font-weight="500" fill="#c26a1f">场景 3 4 5 写 / 6 读</text>
+
+<rect x="88" y="474" width="1180" height="40" rx="8" fill="#eef3f8" stroke="#d5e0ea" stroke-width="1"/>
+<text x="678" y="494" text-anchor="middle" font-size="13" fill="#3a4a5a">向量索引 bge-m3 · 1024 维 —— find 语义检索 / grep 精确匹配 / tree 结构浏览</text>
+
+<rect x="60" y="556" width="1240" height="48" rx="10" fill="#f5f7f9" stroke="#e2e8ee" stroke-width="1"/>
+<text x="84" y="580" font-size="13" fill="#4a5a6a">六个场景的最小实现 · 实测版本 v0.5.6 · 单机部署，未做鉴权加固 · data/ 与 .env 不随仓库分发</text>
+</svg>

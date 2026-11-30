@@ -1,0 +1,33 @@
+{
+  "server": {
+    "host": "0.0.0.0",
+    "port": 1933,
+    "root_api_key": "${OPENVIKING_ROOT_API_KEY}",
+    "cors_origins": ["*"]
+  },
+  "storage": {
+    "workspace": "./data",
+    "agfs": { "backend": "local" },
+    "vectordb": { "backend": "local", "name": "context" }
+  },
+  "embedding": {
+    "max_concurrent": 8,
+    "max_retries": 3,
+    "dense": {
+      "provider": "openai",
+      "api_key": "${SILICONFLOW_API_KEY}",
+      "api_base": "${SILICONFLOW_BASE_URL}",
+      "model": "${SILICONFLOW_MODEL}",
+      "dimension": 1024,
+      "encoding_format": "float"
+    }
+  },
+  "vlm": {
+    "provider": "openai",
+    "api_key": "${LLM_API_KEY}",
+    "api_base": "${LLM_BASE_URL}",
+    "model": "${LLM_MODEL}",
+    "max_retries": 2,
+    "timeout": 120
+  }
+}

@@ -1,0 +1,33 @@
+services:
+  openviking:
+    image: ghcr.io/volcengine/openviking:latest
+    container_name: openviking
+    ports:
+      - "1933:1933"
+    volumes:
+      # 容器运行目录是 /app/.openviking，默认 workspace(./data) 解析到这里，
+      # ov.conf / ovcli.conf / 数据 / 向量索引共用这一个卷。
+      - ./data:/app/.openviking
+    extra_hosts:
+      # 让容器能访问宿主机上的本地 embedding 服务（TEI / Ollama 等）。
+      - "host.docker.internal:host-gateway"
+    environment:
+      # 只跑 OpenViking Server，不启 vikingbot
+      OPENVIKING_WITH_BOT: "0"
+      # ov.conf 里的 ${...} 从这里展开。宿主机 .env 同名变量优先。
+      # root key 只能调管理接口，不能读写数据；换成你自己的随机串。
+      OPENVIKING_ROOT_API_KEY: ${OPENVIKING_ROOT_API_KEY:-dev-root-key-change-me}
+      LLM_API_KEY: ${LLM_API_KEY:-sk-placeholder}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.openai.com/v1}
+      LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
+      # embedding：默认走 SiliconFlow 云端 bge-m3（不依赖本机 TEI 进程）
+      SILICONFLOW_API_KEY: ${SILICONFLOW_API_KEY:-}
+      SILICONFLOW_BASE_URL: ${SILICONFLOW_BASE_URL:-https://api.siliconflow.cn/v1}
+      SILICONFLOW_MODEL: ${SILICONFLOW_MODEL:-BAAI/bge-m3}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:1933/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
